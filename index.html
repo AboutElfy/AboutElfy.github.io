@@ -401,8 +401,30 @@
     .survey-head-title { font-size:21px; font-weight:700; color:#fff; }
     html[lang="en"] .survey-head-title { font-size:15px; letter-spacing:2px; text-transform:uppercase; }
     .survey-head-sub { font-size:12.5px; color:rgba(255,255,255,0.56); }
-    .survey-order-input { direction:ltr; text-align:center; font-weight:700; letter-spacing:1.5px; font-size:17px !important; }
-    .survey-q-num { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.20); font-size:11.5px; color:#fff; margin-inline-end:7px; }
+    .survey-order-box { direction:ltr; display:flex; align-items:center; justify-content:center; gap:3px; height:54px; padding:0 18px; border-radius:12px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.05); cursor:text; transition:border-color .25s ease, background .25s ease; }
+    .survey-order-box:focus-within { border-color:rgba(255,255,255,0.75); background:rgba(255,255,255,0.08); }
+    .field.invalid .survey-order-box { border-color:#e58a8a; }
+    .survey-hash { color:rgba(255,255,255,0.32); font-size:19px; font-weight:600; user-select:none; -webkit-user-select:none; line-height:1; }
+    .survey-order-box input.survey-order-input { width:108px; height:100%; padding:0; border:none !important; background:transparent !important; color:#fff; font-family:var(--font); font-size:18px; font-weight:700; letter-spacing:1.5px; text-align:left; outline:none; }
+    .survey-order-box input.survey-order-input::placeholder { color:rgba(255,255,255,0.24); font-weight:500; }
+
+    .survey-q-block { margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .survey-q-block:last-child { border-bottom:none; padding-bottom:4px; }
+    .survey-q-title { display:flex; align-items:flex-start; gap:9px; font-size:14.5px; font-weight:600; line-height:1.55; color:rgba(255,255,255,0.94); margin-bottom:11px; }
+    html[lang="en"] .survey-q-title { font-size:13.5px; letter-spacing:.2px; }
+    .survey-q-num { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:23px; height:23px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); font-size:12px; font-weight:700; color:#fff; margin-top:1px; }
+    .survey-opts { display:flex; flex-direction:column; gap:8px; }
+    .survey-opt { width:100%; padding:11px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.035); color:rgba(255,255,255,0.82); font-family:var(--font); font-size:13.5px; line-height:1.45; text-align:start; cursor:pointer; display:flex; align-items:center; gap:11px; transition:background .2s ease, border-color .2s ease, color .2s ease, transform .16s ease; }
+    html[lang="en"] .survey-opt { font-size:12.5px; }
+    .survey-opt:hover { border-color:rgba(255,255,255,0.38); background:rgba(255,255,255,0.07); color:#fff; }
+    .survey-opt:active { transform:scale(0.99); }
+    .survey-opt .opt-radio { flex:none; width:18px; height:18px; border-radius:50%; border:1.6px solid rgba(255,255,255,0.38); display:inline-flex; align-items:center; justify-content:center; transition:border-color .2s ease, background .2s ease; }
+    .survey-opt .opt-radio::after { content:""; width:8px; height:8px; border-radius:50%; background:#05080c; transform:scale(0); transition:transform .2s cubic-bezier(.22,1,.36,1); }
+    .survey-opt.selected { border-color:rgba(255,255,255,0.88); background:rgba(255,255,255,0.14); color:#fff; font-weight:600; }
+    .survey-opt.selected .opt-radio { border-color:#fff; background:#fff; }
+    .survey-opt.selected .opt-radio::after { transform:scale(1); }
+    .survey-note-wrap { margin-top:10px; }
+    .survey-note-wrap[hidden] { display:none; }
     .rating-card { padding:34px 22px 28px; text-align:center; animation:thankIn .4s cubic-bezier(.22,1,.36,1) both; }
     .rating-card[hidden] { display:none; }
     .rating-title { font-size:23px; font-weight:700; color:#fff; margin-bottom:8px; }
@@ -846,7 +868,10 @@
         <form class="ticket-body" id="surveyForm" novalidate>
           <div class="field" id="fldSurveyOrder">
             <label for="sOrderId" data-i18n="orderRefLabel"></label>
-            <input id="sOrderId" class="survey-order-input" type="text" inputmode="numeric" placeholder="10000" />
+            <div class="survey-order-box" id="surveyOrderBox">
+              <span class="survey-hash" aria-hidden="true">#</span>
+              <input id="sOrderId" class="survey-order-input" type="text" inputmode="numeric" placeholder="10000" />
+            </div>
             <div class="err" id="errSurveyOrder"></div>
           </div>
 
@@ -922,11 +947,56 @@
       orderStartNumber: 10000, // يبدأ رقم الطلب من 10000 وينزل تدريجياً (10000، 9999، 9998...)
       // الأسئلة الخمسة للاستبيان — عدّل نصوصها هنا متى وصلتك الأسئلة المعتمدة:
       surveyQuestions: [
-        { ar: 'السؤال الأول',  en: 'Question 1' },
-        { ar: 'السؤال الثاني', en: 'Question 2' },
-        { ar: 'السؤال الثالث', en: 'Question 3' },
-        { ar: 'السؤال الرابع', en: 'Question 4' },
-        { ar: 'السؤال الخامس', en: 'Question 5' }
+        {
+          ar: 'كيف كانت تجربة التوصيل واستلام الطلب؟',
+          en: 'How was the delivery and arrival of your order?',
+          options: [
+            { ar: 'ممتازة، وصل بسرعة وبأجمل شكل', en: 'Excellent — arrived fast and beautifully presented' },
+            { ar: 'جيدة جداً، وصل العطر سليم ومرتب', en: 'Very good — arrived safe and neat' },
+            { ar: 'التوصيل تأخر قليلاً، لكن الطلب سليم', en: 'Delivery was slightly delayed, but the order was intact' },
+            { ar: 'واجهت مشكلة في التوصيل أو وصلت العلبة متضررة', en: 'Had a delivery issue or the box arrived damaged' }
+          ]
+        },
+        {
+          ar: 'كيف وجدت تصميم الزجاجة وتوزيع الرذاذ؟',
+          en: 'How do you rate the bottle and atomizer?',
+          options: [
+            { ar: 'ممتاز، ويوزع العطر باحترافية', en: 'Smooth, fine mist and great quality' },
+            { ar: 'جيد ومناسب للاستخدام اليومي', en: 'Good for everyday use' },
+            { ar: 'عادي، تمنيت لو كان الرذاذ أنعم أو أوسع', en: 'Average, wish the mist was finer' },
+            { ar: 'واجهت مشكلة في البخاخ أو الغطاء', en: 'Had an issue with the spray or cap' }
+          ]
+        },
+        {
+          ar: 'بعد أن هدأ العطر وبرد على ملابسك، أي وصف يعبّر عنه أكثر؟',
+          en: 'How did the scent feel once it settled?',
+          options: [
+            { ar: 'رائحة فخمة ودافئة تزداد جمالاً مع الوقت', en: 'Rich, warm, and gets better over time' },
+            { ar: 'منعش، نظيف، ومريح', en: 'Fresh, clean, and comforting' },
+            { ar: 'متوازن وجذاب، ولاحظت ثباته لفترة طويلة', en: 'Balanced, attractive, and long-lasting' },
+            { ar: 'مختلف قليلاً عمّا توقعته من الوصف', en: 'Slightly different from the description' }
+          ]
+        },
+        {
+          ar: 'بصفتك من أوائل عملائنا، ما الذي تتمنى أن نطلقه في مجموعتنا القادمة؟',
+          en: 'As one of our early customers, what should we launch next?',
+          options: [
+            { ar: 'عطور شرقية ثقيلة وثابتة للمناسبات والسهرات', en: 'Bold Oriental scents for evenings & occasions' },
+            { ar: 'عطور ناعمة ومنعشة تناسب الصباح والعمل', en: 'Light, fresh scents for daily wear' },
+            { ar: 'عطور جريئة ومميزة غير مألوفة', en: 'Unique, daring Niche creations' },
+            { ar: 'مجموعة عينات مصغّرة لتجربة كل الإصدارات', en: 'A mini Discovery Set to sample all scents' }
+          ]
+        },
+        {
+          optional: true,
+          hasNoteOnIndex: 1,
+          ar: 'هل ترغب بإضافة أي ملاحظة خاصة لفريقنا؟ (اختياري)',
+          en: 'Would you like to add any special note for our team? (Optional)',
+          options: [
+            { ar: 'لا، شكراً لكم على الاهتمام', en: 'No, thank you for caring' },
+            { ar: 'نعم، لدي ملاحظة أو اقتراح', en: 'Yes, I have a note or suggestion' }
+          ]
+        }
       ],
       products: {
         najma: {
@@ -938,7 +1008,7 @@
             ar: ['ورد', 'فانيليا', 'عود أبيض'],
             en: ['Rose', 'Vanilla', 'White Oud']
           },
-          longevity: { ar: 'ما يصل إلى ١٢ ساعة', en: 'Up to 12 Hours', pct: 86 }
+          longevity: { ar: 'ما يصل إلى 12 ساعة', en: 'Up to 12 Hours', pct: 86 }
         },
         hout: {
           ar: 'الحوت',
@@ -949,7 +1019,7 @@
             ar: ['حمضيات', 'أخشاب', 'أناناس مدخن'],
             en: ['Citrus', 'Woods', 'Smoked Pineapple']
           },
-          longevity: { ar: 'ما يصل إلى ١٢ ساعة', en: 'Up to 12 Hours', pct: 86 }
+          longevity: { ar: 'ما يصل إلى 12 ساعة', en: 'Up to 12 Hours', pct: 86 }
         }
       }
     };
@@ -1025,20 +1095,21 @@
         surveyPageTitle: 'استبيان ما بعد الشراء',
         surveyHeadTitle: 'شاركنا تجربتك مع إلفي',
         surveyHeadSub: 'يرجى التأكد من رقم طلبك والإجابة عن الأسئلة الخمسة ثم تقييم تجربتك',
-        surveyAnswerPh: 'اكتب إجابتك هنا...',
-        surveyNextBtn: 'متابعة للتقييم ★',
+        surveyAnswerPh: 'اكتب ملاحظتك أو اقتراحك هنا...',
+        surveyNextBtn: 'إرسال',
         errSurveyOrder: 'يرجى إدخال رقم الطلب الموجود في رسالتك (مثال: 10000)',
-        errSurveyAnswers: 'يرجى الإجابة عن الأسئلة الخمسة قبل المتابعة',
+        errSurveyAnswers: 'يرجى اختيار إجابة للأسئلة الأربعة الأولى قبل الإرسال',
+        errSurveyNote: 'يرجى كتابة ملاحظتك أو اقتراحك في الخانة المخصصة',
         ratingTitle: 'قيّم تجربتك مع إلفي',
         ratingSub: 'كم نجمة تعطي لتجربتك مع عطور وخدمة إلفي؟',
         ratingLabel: 'التقييم',
-        errSurveyRating: 'يرجى اختيار التقييم من ١ إلى ٥ نجوم',
-        submitSurveyBtn: 'إرسال الاستبيان والتقييم',
-        sendingSurvey: 'جارٍ إرسال التقييم...',
+        errSurveyRating: 'يرجى اختيار التقييم من 1 إلى 5 نجوم',
+        submitSurveyBtn: 'تأكيد التقييم ★',
+        sendingSurvey: 'جارٍ الإرسال...',
         backToQuestions: 'الرجوع لتعديل الإجابات',
         surveyThankTitle: 'شكراً جزيلاً لوقتك وثقتك',
         surveyThankSub: 'تم إرسال إجاباتك وتقييمك وربطها برقم طلبك بنجاح. رأيك يساعدنا لنقدم الأفضل دائماً.',
-        starLabels: ['', '١ من ٥ — غير راضٍ', '٢ من ٥ — مقبول', '٣ من ٥ — جيد', '٤ من ٥ — رائع', '٥ من ٥ — استثنائي']
+        starLabels: ['', '1 من 5 — غير راضٍ', '2 من 5 — مقبول', '3 من 5 — جيد', '4 من 5 — رائع', '5 من 5 — استثنائي']
       },
       en: {
         navHome: 'Home',
@@ -1105,15 +1176,16 @@
         surveyPageTitle: 'Post-Purchase Survey',
         surveyHeadTitle: 'Share Your ELFY Experience',
         surveyHeadSub: 'Confirm your order number, answer the 5 questions, then rate your experience',
-        surveyAnswerPh: 'Write your answer here...',
-        surveyNextBtn: 'Continue to Rating ★',
+        surveyAnswerPh: 'Write your note or suggestion here...',
+        surveyNextBtn: 'Submit',
         errSurveyOrder: 'Please enter your order number (e.g. 10000)',
-        errSurveyAnswers: 'Please answer all 5 questions before continuing',
+        errSurveyAnswers: 'Please select an answer for the first 4 questions before submitting',
+        errSurveyNote: 'Please type your note or suggestion in the box above',
         ratingTitle: 'Rate Your Experience',
         ratingSub: 'How many stars would you give your ELFY experience?',
         ratingLabel: 'Rating',
         errSurveyRating: 'Please select a rating from 1 to 5 stars',
-        submitSurveyBtn: 'Submit Survey & Rating',
+        submitSurveyBtn: 'Confirm Rating ★',
         sendingSurvey: 'Submitting...',
         backToQuestions: 'Back to answers',
         surveyThankTitle: 'Thank You for Your Feedback',
@@ -1135,6 +1207,16 @@
         .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
         .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
     }
+    // تحويل أي رقم يُكتب بالكيبورد العربي أو الفارسي فوراً إلى أرقام إنجليزية (0-9) في جميع خانات الموقع
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+      const v = el.value;
+      if (!/[\u0660-\u0669\u06F0-\u06F9]/.test(v)) return;
+      const st = el.selectionStart, en = el.selectionEnd;
+      el.value = normDigits(v);
+      try { if (typeof st === 'number') el.setSelectionRange(st, en); } catch (err) {}
+    }, true);
 
     let elfyShapeSeq = 0;
     function buildElfyShapeSvg() {
@@ -3480,30 +3562,92 @@
       orderPage.scrollTop = 0;
     });
 
-    /* ---------- منطق صفحة الاستبيان (٥ أسئلة + تقييم ٥ نجوم + شكر ختامي مربوط بالبوت) ---------- */
+    /* ---------- منطق صفحة الاستبيان (٥ أسئلة اختيارية + ملاحظة مخصصة للسؤال ٥ + تقييم ٥ نجوم) ---------- */
     $('surveyThankEmblem').insertAdjacentHTML('afterbegin', `<span class="elfy-shape-wrap">${buildElfyShapeSvg()}</span>`);
     const surveyForm = $('surveyForm'), surveyRatingStep = $('surveyRatingStep'), surveyThankStep = $('surveyThankStep');
     let surveySelectedStars = 0;
+    const surveyChoices = [null, null, null, null, null]; // index of chosen option per question
+    let surveyQ5Note = '';
+
+    $('surveyOrderBox').addEventListener('click', () => $('sOrderId').focus());
+    $('sOrderId').addEventListener('input', () => {
+      const clean = normDigits($('sOrderId').value).replace(/[^0-9A-Za-z-]/g, '');
+      if ($('sOrderId').value !== clean) $('sOrderId').value = clean;
+      $('errSurveyOrder').textContent = '';
+      $('fldSurveyOrder').classList.remove('invalid');
+    });
 
     function renderSurveyQuestions(preserveValues = true) {
       const wrap = $('surveyQuestionsList');
       if (!wrap) return;
-      const oldVals = preserveValues ? [...wrap.querySelectorAll('.survey-ans-input')].map(el => el.value) : [];
+      if (!preserveValues) {
+        for (let i = 0; i < surveyChoices.length; i++) surveyChoices[i] = null;
+        surveyQ5Note = '';
+      } else {
+        const existingTa = $('sQ5NoteInput');
+        if (existingTa) surveyQ5Note = existingTa.value;
+      }
       wrap.innerHTML = '';
-      (CONFIG.surveyQuestions || []).slice(0, 5).forEach((qObj, idx) => {
-        const fld = document.createElement('div');
-        fld.className = 'field';
-        const lbl = document.createElement('label');
-        lbl.setAttribute('for', 'sAns' + idx);
-        lbl.innerHTML = `<span class="survey-q-num">${idx + 1}</span><span>${qObj[lang] || qObj.ar}</span>`;
-        const ta = document.createElement('textarea');
-        ta.id = 'sAns' + idx;
-        ta.className = 'survey-ans-input';
-        ta.rows = 2;
-        ta.placeholder = t('surveyAnswerPh');
-        if (oldVals[idx]) ta.value = oldVals[idx];
-        fld.append(lbl, ta);
-        wrap.appendChild(fld);
+      (CONFIG.surveyQuestions || []).slice(0, 5).forEach((qObj, qIdx) => {
+        const block = document.createElement('div');
+        block.className = 'survey-q-block';
+        block.dataset.qIdx = String(qIdx);
+
+        const title = document.createElement('div');
+        title.className = 'survey-q-title';
+        title.innerHTML = `<span class="survey-q-num">${qIdx + 1}</span><span>${qObj[lang] || qObj.ar}</span>`;
+        block.appendChild(title);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'survey-opts';
+        optsWrap.setAttribute('role', 'radiogroup');
+
+        let noteWrap = null, noteTa = null;
+        if (typeof qObj.hasNoteOnIndex === 'number') {
+          noteWrap = document.createElement('div');
+          noteWrap.className = 'survey-note-wrap field';
+          noteWrap.style.marginBottom = '0';
+          noteWrap.hidden = surveyChoices[qIdx] !== qObj.hasNoteOnIndex;
+          noteTa = document.createElement('textarea');
+          noteTa.id = 'sQ5NoteInput';
+          noteTa.rows = 3;
+          noteTa.placeholder = t('surveyAnswerPh');
+          noteTa.value = surveyQ5Note;
+          noteTa.addEventListener('input', () => {
+            surveyQ5Note = noteTa.value;
+            $('errSurveyAnswers').textContent = '';
+          });
+          noteWrap.appendChild(noteTa);
+        }
+
+        (qObj.options || []).forEach((optObj, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = surveyChoices[qIdx] === optIdx;
+          btn.className = 'survey-opt' + (isSel ? ' selected' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSel));
+          btn.innerHTML = `<span class="opt-radio" aria-hidden="true"></span><span>${optObj[lang] || optObj.ar}</span>`;
+          btn.addEventListener('click', () => {
+            surveyChoices[qIdx] = optIdx;
+            $('errSurveyAnswers').textContent = '';
+            optsWrap.querySelectorAll('.survey-opt').forEach((b, bi) => {
+              const on = bi === optIdx;
+              b.classList.toggle('selected', on);
+              b.setAttribute('aria-checked', String(on));
+            });
+            if (noteWrap) {
+              const showNote = optIdx === qObj.hasNoteOnIndex;
+              noteWrap.hidden = !showNote;
+              if (showNote && noteTa) setTimeout(() => noteTa.focus(), 30);
+            }
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        block.appendChild(optsWrap);
+        if (noteWrap) block.appendChild(noteWrap);
+        wrap.appendChild(block);
       });
     }
     renderSurveyQuestions(false);
@@ -3537,7 +3681,7 @@
       surveyThankStep.hidden = true;
       $('submitSurveyFinalBtn').disabled = false;
       $('submitSurveyFinalBtn').textContent = t('submitSurveyBtn');
-      if (keepOrderId && savedOrd) $('sOrderId').value = savedOrd;
+      if (keepOrderId && savedOrd) $('sOrderId').value = normDigits(savedOrd).replace(/^#/, '');
     }
 
     surveyForm.addEventListener('submit', (e) => {
@@ -3553,12 +3697,23 @@
         $('sOrderId').focus();
         return;
       }
-      const ansInputs = [...document.querySelectorAll('.survey-ans-input')];
-      const emptyInput = ansInputs.find(el => !el.value.trim());
-      if (emptyInput) {
-        $('errSurveyAnswers').textContent = t('errSurveyAnswers');
-        emptyInput.focus();
-        return;
+
+      const qs = (CONFIG.surveyQuestions || []).slice(0, 5);
+      for (let i = 0; i < qs.length; i++) {
+        if (!qs[i].optional && surveyChoices[i] === null) {
+          $('errSurveyAnswers').textContent = t('errSurveyAnswers');
+          const blk = $('surveyQuestionsList').children[i];
+          if (blk) blk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (typeof qs[i].hasNoteOnIndex === 'number' && surveyChoices[i] === qs[i].hasNoteOnIndex) {
+          const ta = $('sQ5NoteInput');
+          if (ta && !ta.value.trim()) {
+            $('errSurveyAnswers').textContent = t('errSurveyNote');
+            ta.focus();
+            return;
+          }
+        }
       }
 
       surveyForm.hidden = true;
@@ -3583,12 +3738,22 @@
       btn.textContent = t('sendingSurvey');
 
       const ordId = normDigits($('sOrderId').value).replace(/^#/, '').trim();
-      const ansInputs = [...document.querySelectorAll('.survey-ans-input')];
-      const answers = (CONFIG.surveyQuestions || []).slice(0, 5).map((qObj, idx) => ({
-        index: idx + 1,
-        question: qObj.ar,
-        answer: (ansInputs[idx] ? ansInputs[idx].value.trim() : '')
-      }));
+      const taNote = $('sQ5NoteInput') ? $('sQ5NoteInput').value.trim() : surveyQ5Note.trim();
+      const answers = (CONFIG.surveyQuestions || []).slice(0, 5).map((qObj, idx) => {
+        const cIdx = surveyChoices[idx];
+        let ansAr = 'لم يُحدّد';
+        if (cIdx !== null && qObj.options && qObj.options[cIdx]) {
+          ansAr = qObj.options[cIdx].ar;
+          if (typeof qObj.hasNoteOnIndex === 'number' && cIdx === qObj.hasNoteOnIndex && taNote) {
+            ansAr += ' — ' + taNote;
+          }
+        }
+        return {
+          index: idx + 1,
+          question: qObj.ar,
+          answer: ansAr
+        };
+      });
 
       const surveyPayload = {
         type: 'survey',
@@ -3625,6 +3790,7 @@
     $('btnSurveyHome').addEventListener('click', () => {
       surveyForm.reset();
       surveySelectedStars = 0;
+      renderSurveyQuestions(false);
       refreshStarCaption();
       resetSurveyFlow(false);
       syncSurveyAccess();
