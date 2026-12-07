@@ -197,44 +197,37 @@
       padding:18px 22px 24px; transform:translateY(24px) scale(.96); transition:transform .45s cubic-bezier(.22,1,.36,1); }
     .perfume-modal.open .perfume-sheet { transform:none; }
     .pm-top { display:flex; align-items:center; justify-content:flex-end; margin-bottom:4px; }
-    .pm-gender-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 15px; border-radius:14px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.045); }
-    .pm-gender-label { font-size:13px; color:rgba(255,255,255,0.68); }
-    html[lang="en"] .pm-gender-label { font-size:11px; letter-spacing:1.2px; text-transform:uppercase; }
-    .pm-gender-val { font-size:15px; font-weight:700; color:#fff; padding:3px 12px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); }
-    html[lang="en"] .pm-gender-val { font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; }
     .pm-close-btn { position:static; flex:none; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.22); background:rgba(10,14,20,0.55); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background .25s ease, border-color .25s ease; }
     .pm-close-btn:hover { background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.45); }
     .pm-close-btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
     .pm-close-btn svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; }
-    .pm-hero { display:flex; align-items:center; gap:18px; padding:8px 6px 18px; border-bottom:1px solid rgba(255,255,255,0.12); }
+    .pm-hero { display:flex; align-items:center; gap:18px; padding:4px 6px 16px; border-bottom:1px solid rgba(255,255,255,0.12); }
     .pm-bottle { width:40px; height:102px; object-fit:contain; flex:none; filter:drop-shadow(0 10px 16px rgba(0,0,0,0.55)); }
     .pm-title-wrap { flex:1; min-width:0; }
     .pm-badge { font-size:11px; color:rgba(255,255,255,0.54); margin-bottom:6px; font-weight:500; }
     html[lang="en"] .pm-badge { font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase; }
     .pm-name { min-height:38px; display:flex; align-items:center; font-size:28px; font-weight:700; overflow:hidden; }
     html[lang="en"] .pm-name { font-size:21px; letter-spacing:2.4px; }
-    .pm-spec { direction:ltr; text-align:start; font-size:9.5px; letter-spacing:2.6px; color:rgba(255,255,255,0.52); margin-top:8px; }
+    .pm-spec { direction:ltr; text-align:start; margin-top:8px; white-space:nowrap; font-size:clamp(8.8px, 2.45vw, 10.6px); letter-spacing:.28px; color:rgba(255,255,255,0.72); font-weight:400; }
     html[dir="rtl"] .pm-spec { text-align:right; }
+    .pm-specs-list { margin-top:4px; display:flex; flex-direction:column; }
+    .pm-spec-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 4px; border-bottom:1px solid rgba(255,255,255,0.09); }
+    .pm-spec-label { font-size:12.5px; color:rgba(255,255,255,0.54); font-weight:500; display:inline-flex; align-items:center; gap:8px; }
+    html[lang="en"] .pm-spec-label { font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase; }
+    .pm-spec-val { font-size:13.5px; font-weight:500; color:rgba(255,255,255,0.92); text-align:end; }
+    html[lang="en"] .pm-spec-val { font-size:12px; letter-spacing:.5px; }
 
-    .pm-section { margin-top:15px; }
-    .pm-meta-stack { display:flex; flex-direction:column; gap:9px; }
-    .pm-sec-label { font-size:12px; font-weight:600; color:rgba(255,255,255,0.58); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
-    html[lang="en"] .pm-sec-label { font-size:10px; letter-spacing:1.6px; text-transform:uppercase; }
-    .pm-notes { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    .pm-note-pill { display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px; border:1px solid rgba(255,255,255,0.18); background:linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03)); font-size:14px; color:#fff; font-weight:500; }
-    html[lang="en"] .pm-note-pill { font-size:12px; letter-spacing:.4px; }
-    .pm-note-plus { color:rgba(202,212,221,0.6); font-size:14px; font-weight:600; }
+    .pm-notes-block { padding:13px 4px; border-bottom:1px solid rgba(255,255,255,0.09); }
+    .pm-sec-label { font-size:12.5px; font-weight:500; color:rgba(255,255,255,0.54); margin-bottom:9px; }
+    html[lang="en"] .pm-sec-label { font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase; }
+    .pm-notes { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:rgba(255,255,255,0.94); font-size:14px; font-weight:500; line-height:1.6; }
+    html[lang="en"] .pm-notes { font-size:12.5px; letter-spacing:.4px; }
+    .pm-note-item { color:rgba(255,255,255,0.94); }
+    .pm-note-plus { color:rgba(202,212,221,0.45); font-size:13px; font-weight:400; margin:0 2px; }
 
-    .pm-longevity-box { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 15px; border-radius:16px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); }
-    .pm-long-left { display:flex; align-items:center; gap:10px; }
-    .pm-long-icon { width:34px; height:24px; flex:none; }
-    html[dir="rtl"] .pm-long-icon { transform:scaleX(-1); }
-    .pm-long-label { font-size:13px; color:rgba(255,255,255,0.72); }
-    html[lang="en"] .pm-long-label { font-size:11.5px; letter-spacing:1px; text-transform:uppercase; }
-    .pm-long-val { font-size:18px; font-weight:700; color:#fff; white-space:nowrap; }
-    html[lang="en"] .pm-long-val { font-size:15px; letter-spacing:1px; }
-    .pm-bar-track { margin-top:9px; height:4px; border-radius:999px; background:rgba(255,255,255,0.12); overflow:hidden; }
-    .pm-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg, rgba(202,212,221,0.55), #fff); transition:width .45s cubic-bezier(.22,1,.36,1); }
+    .pm-long-row { display:flex; align-items:center; justify-content:center; text-align:center; padding:15px 4px 5px; }
+    .pm-long-val { font-size:clamp(15.5px, 4.3vw, 17px); font-weight:700; color:#fff; line-height:1.4; }
+    html[lang="en"] .pm-long-val { font-size:13.5px; font-weight:600; letter-spacing:.3px; }
     .pm-order-btn { margin-top:20px; width:100%; height:50px; border:none; border-radius:999px; background:#fff; color:#05080c; font-family:var(--font); font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 12px 26px rgba(0,0,0,0.45); transition:transform .28s cubic-bezier(.22,1,.36,1), background .25s ease; }
     html[lang="en"] .pm-order-btn { font-size:11.5px; letter-spacing:2px; text-transform:uppercase; }
     .pm-order-btn:hover { transform:translateY(-2px); background:#f2f6fa; }
@@ -260,7 +253,7 @@
     .t-label { font-size:11px; font-weight:600; color:rgba(255,255,255,0.5); margin-bottom:4px; }
     .t-name { font-family:var(--font); font-size:30px; line-height:1.1; }
     .t-name.empty { font-family:var(--font); font-size:15px; color:rgba(255,255,255,0.4); }
-    .t-spec { font-family:var(--font); font-size:9px; letter-spacing:3px; color:rgba(255,255,255,0.55); margin-top:8px; direction:ltr; text-align:start; }
+    .t-spec { font-family:var(--font); margin-top:7px; direction:ltr; text-align:start; white-space:nowrap; font-size:clamp(8.8px, 2.45vw, 10.5px); letter-spacing:.35px; color:rgba(255,255,255,0.68); }
     html[dir="rtl"] .t-spec { text-align:right; }
     .ticket-body { padding:26px 22px 26px; }
     .ticket-body[hidden] { display:none; }
@@ -537,7 +530,6 @@
       <div class="nav-words">
         <button type="button" id="tabHome" class="nav-word active" aria-current="page" data-i18n="navHome"></button>
         <button type="button" id="tabContact" class="nav-word" data-i18n="navContact"></button>
-        <button type="button" id="tabSurvey" class="nav-word" data-i18n="navSurvey" hidden></button>
       </div>
       <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="القائمة">
         <span></span><span></span><span></span>
@@ -545,7 +537,6 @@
       <div class="mobile-nav-menu" id="mobileNavMenu" role="menu">
         <button type="button" id="mobTabHome" class="mobile-nav-item active" role="menuitem" data-i18n="navHome"></button>
         <button type="button" id="mobTabContact" class="mobile-nav-item" role="menuitem" data-i18n="navContact"></button>
-        <button type="button" id="mobTabSurvey" class="mobile-nav-item" role="menuitem" data-i18n="navSurvey" hidden></button>
       </div>
     </nav>
     <div class="lang-switch" role="group" id="langGroup" aria-label="اللغة">
@@ -646,32 +637,21 @@
         <div class="pm-title-wrap">
           <div class="pm-badge" data-i18n="perfume"></div>
           <div class="pm-name" id="pmName"></div>
-          <div class="pm-spec">EXTRAIT DE PARFUM</div>
+          <div class="pm-spec" id="pmSpecLine">Extrait de Parfum • For Women • 50ml</div>
         </div>
       </div>
-      <div class="pm-section pm-meta-stack">
-        <div class="pm-gender-row">
-          <span class="pm-gender-label" data-i18n="genderTitle"></span>
-          <span class="pm-gender-val" id="pmGenderVal"></span>
-        </div>
-        <div class="pm-gender-row">
-          <span class="pm-gender-label" data-i18n="seasonTitle"></span>
-          <span class="pm-gender-val" id="pmSeasonVal"></span>
+      <div class="pm-specs-list">
+        <div class="pm-spec-row">
+          <span class="pm-spec-label" data-i18n="seasonTitle"></span>
+          <span class="pm-spec-val" id="pmSeasonVal"></span>
         </div>
       </div>
-      <div class="pm-section">
+      <div class="pm-notes-block">
         <div class="pm-sec-label" data-i18n="notesTitle"></div>
         <div class="pm-notes" id="pmNotes"></div>
       </div>
-      <div class="pm-section">
-        <div class="pm-longevity-box">
-          <div class="pm-long-left">
-            <div class="pm-long-icon" id="pmLongIcon"></div>
-            <span class="pm-long-label" data-i18n="longevityTitle"></span>
-          </div>
-          <span class="pm-long-val" id="pmLongVal"></span>
-        </div>
-        <div class="pm-bar-track"><div class="pm-bar-fill" id="pmBarFill"></div></div>
+      <div class="pm-long-row">
+        <span class="pm-long-val" id="pmLongVal"></span>
       </div>
       <button type="button" class="pm-order-btn" id="pmOrderBtn" data-i18n="orderThisPerfume"></button>
     </div>
@@ -692,7 +672,7 @@
           <div>
             <div class="t-label" data-i18n="perfume"></div>
             <div class="t-name empty" id="ticketName"></div>
-            <div class="t-spec">EXTRAIT DE PARFUM</div>
+            <div class="t-spec" id="ticketSpecLine">Extrait de Parfum • 50ml</div>
           </div>
         </div>
 
@@ -820,7 +800,6 @@
           <h3 class="thank-title" data-i18n="thankTitle"></h3>
           <p class="thank-sub" data-i18n="thankSub"></p>
           <div class="thank-meta">
-            <div class="thank-row"><span data-i18n="orderRefLabel"></span><strong id="thankRef"></strong></div>
             <div class="thank-row"><span data-i18n="perfume"></span><strong id="thankItems" class="rtl-val"></strong></div>
             <div class="thank-row"><span data-i18n="fullName"></span><strong id="thankCustomer" class="rtl-val"></strong></div>
             <div class="thank-row"><span data-i18n="phone"></span><strong id="thankPhone"></strong></div>
@@ -864,17 +843,8 @@
           <div class="survey-head-sub" data-i18n="surveyHeadSub"></div>
         </div>
 
-        <!-- الخطوة ١: رقم الطلب + الأسئلة الخمسة -->
+        <!-- الخطوة ١: الأسئلة الخمسة مباشرة (رقم الطلب مخفي ومربوط بالخلفية مع الزبون) -->
         <form class="ticket-body" id="surveyForm" novalidate>
-          <div class="field" id="fldSurveyOrder">
-            <label for="sOrderId" data-i18n="orderRefLabel"></label>
-            <div class="survey-order-box" id="surveyOrderBox">
-              <span class="survey-hash" aria-hidden="true">#</span>
-              <input id="sOrderId" class="survey-order-input" type="text" inputmode="numeric" placeholder="10000" />
-            </div>
-            <div class="err" id="errSurveyOrder"></div>
-          </div>
-
           <div id="surveyQuestionsList"></div>
           <div class="err" id="errSurveyAnswers" style="margin-bottom:14px"></div>
 
@@ -908,7 +878,6 @@
           <h3 class="thank-title" data-i18n="surveyThankTitle"></h3>
           <p class="thank-sub" data-i18n="surveyThankSub"></p>
           <div class="thank-meta">
-            <div class="thank-row"><span data-i18n="orderRefLabel"></span><strong id="surveyDoneRef"></strong></div>
             <div class="thank-row"><span data-i18n="ratingLabel"></span><strong id="surveyDoneStars"></strong></div>
           </div>
           <div class="thank-actions">
@@ -1002,24 +971,24 @@
         najma: {
           ar: 'نجمة',
           en: 'NAJMA',
-          gender: { ar: 'أنثوي', en: 'For Women' },
+          forTag: 'For Women',
           season: { ar: 'شتوي بامتياز', en: 'Winter Signature' },
           notes: {
             ar: ['ورد', 'فانيليا', 'عود أبيض'],
             en: ['Rose', 'Vanilla', 'White Oud']
           },
-          longevity: { ar: 'ما يصل إلى 12 ساعة', en: 'Up to 12 Hours', pct: 86 }
+          longevity: { ar: 'تركيز عالٍ لفوحان يدوم حتى 12 ساعة', en: 'High concentration for sillage lasting up to 12 hours' }
         },
         hout: {
           ar: 'الحوت',
-          en: 'AL HOUT',
-          gender: { ar: 'رجالي', en: 'For Men' },
+          en: 'EL7OUT',
+          forTag: 'For Men',
           season: { ar: 'ربيعي / خريفي', en: 'Spring / Autumn' },
           notes: {
             ar: ['حمضيات', 'أخشاب', 'أناناس مدخن'],
             en: ['Citrus', 'Woods', 'Smoked Pineapple']
           },
-          longevity: { ar: 'ما يصل إلى 12 ساعة', en: 'Up to 12 Hours', pct: 86 }
+          longevity: { ar: 'تركيز عالٍ لفوحان يدوم حتى 12 ساعة', en: 'High concentration for sillage lasting up to 12 hours' }
         }
       }
     };
@@ -1049,11 +1018,11 @@
         perfume: 'العطر',
         qty: 'الكمية',
         soon: 'قريباً',
-        genderTitle: 'الجنس',
+        genderTitle: 'الفئة',
         seasonTitle: 'الفصل المناسب',
         notesTitle: 'المكونات والروائح العطرية',
         longevityTitle: 'الثباتية',
-        orderThisPerfume: 'اطلب هذا العطر',
+        orderThisPerfume: 'اطلب عطرك الآن',
         fullName: 'الاسم الكامل',
         phone: 'رقم التواصل',
         waSame: 'هذا الرقم عليه واتساب',
@@ -1094,7 +1063,7 @@
         store: 'المتجر الإلكتروني',
         surveyPageTitle: 'استبيان ما بعد الشراء',
         surveyHeadTitle: 'شاركنا تجربتك مع إلفي',
-        surveyHeadSub: 'يرجى التأكد من رقم طلبك والإجابة عن الأسئلة الخمسة ثم تقييم تجربتك',
+        surveyHeadSub: 'يسعدنا معرفة رأيك الصريح بالإجابة عن الأسئلة السريعة التالية وتقييم تجربتك',
         surveyAnswerPh: 'اكتب ملاحظتك أو اقتراحك هنا...',
         surveyNextBtn: 'إرسال',
         errSurveyOrder: 'يرجى إدخال رقم الطلب الموجود في رسالتك (مثال: 10000)',
@@ -1108,7 +1077,7 @@
         sendingSurvey: 'جارٍ الإرسال...',
         backToQuestions: 'الرجوع لتعديل الإجابات',
         surveyThankTitle: 'شكراً جزيلاً لوقتك وثقتك',
-        surveyThankSub: 'تم إرسال إجاباتك وتقييمك وربطها برقم طلبك بنجاح. رأيك يساعدنا لنقدم الأفضل دائماً.',
+        surveyThankSub: 'تم استلام إجاباتك وتقييمك بنجاح. رأيك يساعدنا لنقدم الأفضل دائماً في عالم إلفي.',
         starLabels: ['', '1 من 5 — غير راضٍ', '2 من 5 — مقبول', '3 من 5 — جيد', '4 من 5 — رائع', '5 من 5 — استثنائي']
       },
       en: {
@@ -1130,11 +1099,11 @@
         perfume: 'Perfume',
         qty: 'Quantity',
         soon: 'Soon',
-        genderTitle: 'Gender',
+        genderTitle: 'Profile',
         seasonTitle: 'Best Season',
         notesTitle: 'Fragrance Notes',
         longevityTitle: 'Longevity',
-        orderThisPerfume: 'Order this perfume',
+        orderThisPerfume: 'Order your perfume now',
         fullName: 'Full name',
         phone: 'Phone number',
         waSame: 'This number is on WhatsApp',
@@ -1175,7 +1144,7 @@
         store: 'Online store',
         surveyPageTitle: 'Post-Purchase Survey',
         surveyHeadTitle: 'Share Your ELFY Experience',
-        surveyHeadSub: 'Confirm your order number, answer the 5 questions, then rate your experience',
+        surveyHeadSub: 'We would love your honest feedback on the quick questions below',
         surveyAnswerPh: 'Write your note or suggestion here...',
         surveyNextBtn: 'Submit',
         errSurveyOrder: 'Please enter your order number (e.g. 10000)',
@@ -1189,7 +1158,7 @@
         sendingSurvey: 'Submitting...',
         backToQuestions: 'Back to answers',
         surveyThankTitle: 'Thank You for Your Feedback',
-        surveyThankSub: 'Your answers and star rating have been linked to your order number.',
+        surveyThankSub: 'Your feedback and star rating have been received. Thank you for choosing ELFY.',
         starLabels: ['', '1 / 5 — Poor', '2 / 5 — Fair', '3 / 5 — Good', '4 / 5 — Great', '5 / 5 — Exceptional']
       }
     };
@@ -2454,13 +2423,12 @@
     }
 
     /* ---------- نافذة تعريف العطر (نجمة / الحوت) ---------- */
-    $('pmLongIcon').innerHTML = buildElfyShapeSvg();
     function renderPerfumeModal(key) {
       if (!CONFIG.products[key]) key = 'najma';
       activePerfumeModalKey = key;
       const prod = CONFIG.products[key];
       setPName($('pmName'), key);
-      $('pmGenderVal').textContent = (prod.gender && (prod.gender[lang] || prod.gender.ar)) || '';
+      $('pmSpecLine').textContent = 'Extrait de Parfum • ' + (prod.forTag || '') + ' • 50ml';
       $('pmSeasonVal').textContent = (prod.season && (prod.season[lang] || prod.season.ar)) || '';
       const notesWrap = $('pmNotes');
       notesWrap.innerHTML = '';
@@ -2472,13 +2440,12 @@
           plus.textContent = '+';
           notesWrap.appendChild(plus);
         }
-        const pill = document.createElement('span');
-        pill.className = 'pm-note-pill';
-        pill.textContent = nt;
-        notesWrap.appendChild(pill);
+        const item = document.createElement('span');
+        item.className = 'pm-note-item';
+        item.textContent = nt;
+        notesWrap.appendChild(item);
       });
       $('pmLongVal').textContent = prod.longevity[lang] || prod.longevity.ar;
-      $('pmBarFill').style.width = prod.longevity.pct + '%';
     }
     function openPerfumeModal(key) {
       saveFocus();
@@ -2550,6 +2517,12 @@
     function updateTicket() {
       const el = $('ticketName'), keys = selectedKeys();
       el.innerHTML = '';
+      const tSpecEl = $('ticketSpecLine');
+      if (tSpecEl) {
+        tSpecEl.textContent = (keys.length === 1 && CONFIG.products[keys[0]] && CONFIG.products[keys[0]].forTag)
+          ? ('Extrait de Parfum • ' + CONFIG.products[keys[0]].forTag + ' • 50ml')
+          : 'Extrait de Parfum • 50ml';
+      }
       if (keys.length === 1) {
         setPName(el, keys[0]); el.classList.remove('empty');
       } else if (keys.length > 1) {
@@ -2602,30 +2575,48 @@
       });
     }
 
-    const tabHome = $('tabHome'), tabContact = $('tabContact'), tabSurvey = $('tabSurvey');
-    const mobTabHome = $('mobTabHome'), mobTabContact = $('mobTabContact'), mobTabSurvey = $('mobTabSurvey');
+    const tabHome = $('tabHome'), tabContact = $('tabContact');
+    const mobTabHome = $('mobTabHome'), mobTabContact = $('mobTabContact');
 
-    let surveyUnlocked = false;
+    let hiddenSurveyOrderId = '';
+    let hiddenCustomerName = '';
+    let hiddenCustomerPhone = '';
+    let hiddenCustomerWa = '';
     try {
-      if (localStorage.getItem('elfy-survey-unlocked') === '1') surveyUnlocked = true;
+      hiddenSurveyOrderId = localStorage.getItem('elfy-last-order-id') || '';
+      hiddenCustomerName = localStorage.getItem('elfy-last-cust-name') || '';
+      hiddenCustomerPhone = localStorage.getItem('elfy-last-cust-phone') || '';
+      hiddenCustomerWa = localStorage.getItem('elfy-last-cust-wa') || '';
     } catch (e) {}
 
-    function syncSurveyAccess(orderIdHint) {
+    function decodeSurveyToken(rawToken) {
+      const tok = String(rawToken || '').trim();
+      if (!tok) return '';
+      if (/^\d+$/.test(tok)) return tok;
+      try {
+        const b64 = tok.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = b64 + '==='.slice((b64.length + 3) % 4);
+        const dec = atob(pad).trim();
+        if (/^[0-9A-Za-z-]+$/.test(dec)) return dec;
+      } catch (e) {}
+      return normDigits(tok).replace(/^#/, '').trim();
+    }
+
+    function saveOrderContextSilently(orderIdHint, custMeta) {
       if (orderIdHint) {
-        surveyUnlocked = true;
+        hiddenSurveyOrderId = decodeSurveyToken(orderIdHint);
         try {
-          localStorage.setItem('elfy-survey-unlocked', '1');
-          localStorage.setItem('elfy-last-order-id', String(orderIdHint).replace(/^#/, ''));
+          if (hiddenSurveyOrderId) localStorage.setItem('elfy-last-order-id', hiddenSurveyOrderId);
         } catch (e) {}
       }
-      tabSurvey.hidden = !surveyUnlocked;
-      mobTabSurvey.hidden = !surveyUnlocked;
-      if (orderIdHint && $('sOrderId')) {
-        $('sOrderId').value = String(orderIdHint).replace(/^#/, '');
-      } else if ($('sOrderId') && !$('sOrderId').value) {
+      if (custMeta) {
+        if (custMeta.name) hiddenCustomerName = custMeta.name;
+        if (custMeta.phone) hiddenCustomerPhone = custMeta.phone;
+        if (custMeta.whatsapp) hiddenCustomerWa = custMeta.whatsapp;
         try {
-          const savedId = localStorage.getItem('elfy-last-order-id');
-          if (savedId) $('sOrderId').value = savedId;
+          if (hiddenCustomerName) localStorage.setItem('elfy-last-cust-name', hiddenCustomerName);
+          if (hiddenCustomerPhone) localStorage.setItem('elfy-last-cust-phone', hiddenCustomerPhone);
+          if (hiddenCustomerWa) localStorage.setItem('elfy-last-cust-wa', hiddenCustomerWa);
         } catch (e) {}
       }
     }
@@ -2637,8 +2628,7 @@
     }
     function updateTabs() {
       const c = contactPage.classList.contains('open');
-      const s = surveyPage.classList.contains('open');
-      const homeActive = !c && !s && !orderPage.classList.contains('open');
+      const homeActive = !c && !orderPage.classList.contains('open') && !surveyPage.classList.contains('open');
       [tabHome, mobTabHome].forEach(b => {
         b.classList.toggle('active', homeActive);
         if (homeActive) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -2646,10 +2636,6 @@
       [tabContact, mobTabContact].forEach(b => {
         b.classList.toggle('active', c);
         if (c) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-      });
-      [tabSurvey, mobTabSurvey].forEach(b => {
-        b.classList.toggle('active', s);
-        if (s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
     }
 
@@ -2680,12 +2666,9 @@
       syncLock(); updateTabs();
       if (typeof socialPending !== 'undefined' && socialPending) setTimeout(openSocial, 600);
     }
-
-    function showSurvey(orderIdFromLink) {
-      if (orderIdFromLink) syncSurveyAccess(orderIdFromLink);
-      else syncSurveyAccess();
-      if (!surveyUnlocked) return;
-      if (typeof resetSurveyFlow === 'function') resetSurveyFlow(true);
+    function showSurvey(orderTokenFromLink) {
+      if (orderTokenFromLink) saveOrderContextSilently(orderTokenFromLink);
+      if (typeof resetSurveyFlow === 'function') resetSurveyFlow();
       surveyPage.scrollTop = 0;
       surveyPage.classList.add('open'); surveyPage.setAttribute('aria-hidden', 'false');
       syncLock(); updateTabs();
@@ -2735,19 +2718,6 @@
       hideSurvey();
       showContact();
     }
-    function openSurvey(orderIdOpt) {
-      if (orderIdOpt) syncSurveyAccess(orderIdOpt);
-      if (!surveyUnlocked) return;
-      closeMobileMenu(false);
-      closePerfumeModal(false);
-      if (surveyPage.classList.contains('open')) return;
-      saveFocus();
-      const oid = orderIdOpt || ($('sOrderId') && $('sOrderId').value.trim()) || '';
-      navigateOverlay('#survey' + (oid ? '/' + encodeURIComponent(oid) : ''));
-      hideOrder();
-      hideContact();
-      showSurvey(oid || null);
-    }
     function openOrder(key) {
       closeMobileMenu(false);
       saveFocus();
@@ -2760,21 +2730,22 @@
     function closeOrder() { exitOverlaysToHome(); }
     function goHome() { exitOverlaysToHome(); }
 
+    // الاستبيان لا يظهر أبداً في قوائم الموقع الأساسي، بل يفتح حصراً عبر الرابط المخصص المرسل للزبون (مثل ?s=... أو #survey/...)
     function route() {
       let h = '', qSurvey = '';
       try {
         h = location.hash || '';
         const sp = new URLSearchParams(location.search || '');
-        qSurvey = sp.get('survey') || sp.get('order') || '';
+        qSurvey = sp.get('s') || sp.get('survey') || '';
       } catch (e) {}
-      const mSurvey = h.match(/^#survey(?:\/([^/?#]+))?$/i);
+      const mSurvey = h.match(/^#(survey|feedback)(?:\/([^/?#]+))?$/i);
       if (mSurvey || qSurvey) {
-        const oid = (mSurvey && mSurvey[1]) ? decodeURIComponent(mSurvey[1]) : qSurvey;
-        // Unlock ONLY if customer already ordered on this device OR opened a link sent by ELFY (#survey/10000 or ?survey=10000 or #survey)
-        syncSurveyAccess(oid || '10000');
-        if (!oid && !$('sOrderId').value) $('sOrderId').value = '';
+        const rawTok = (mSurvey && mSurvey[2]) ? decodeURIComponent(mSurvey[2]) : qSurvey;
+        if (rawTok) saveOrderContextSilently(rawTok);
+        // مسح الرمز من شريط العنوان فوراً حتى يبقى الرابط نظيفاً ولا يظهر رقم الطلب للزبون
+        safeHistory(() => history.replaceState(null, '', location.pathname + '#feedback'));
         hideOrder(); hideContact();
-        showSurvey(oid || null);
+        showSurvey(null);
         return;
       }
       const m = h.match(/^#order(?:\/(\w+))?$/);
@@ -2786,12 +2757,9 @@
 
     tabContact.addEventListener('click', openContact);
     mobTabContact.addEventListener('click', openContact);
-    tabSurvey.addEventListener('click', () => openSurvey());
-    mobTabSurvey.addEventListener('click', () => openSurvey());
     $('surveyBack').addEventListener('click', goHome);
     tabHome.addEventListener('click', goHome);
     mobTabHome.addEventListener('click', goHome);
-    syncSurveyAccess();
 
     $('btnNajma').addEventListener('click', () => openPerfumeModal('najma'));
     $('btnHout').addEventListener('click', () => openPerfumeModal('hout'));
@@ -3519,10 +3487,9 @@
         }
       }
 
-      // بعد إتمام الطلب وإدخال الرقم تظهر نافذة الاستبيان تلقائياً بجانب الرئيسية وتواصل معنا
-      syncSurveyAccess(orderId);
+      // ربط رقم الطلب مع اسم الزبون ورقمه بالخلفية بدون إظهار رقم الطلب للزبون
+      saveOrderContextSilently(orderId, { name, phone, whatsapp });
 
-      $('thankRef').textContent = '#' + orderId;
       $('thankItems').textContent = lang === 'ar' ? payload.itemsSummaryAr : payload.itemsSummaryEn;
       $('thankCustomer').textContent = name;
       $('thankPhone').textContent = phone;
@@ -3569,13 +3536,7 @@
     const surveyChoices = [null, null, null, null, null]; // index of chosen option per question
     let surveyQ5Note = '';
 
-    $('surveyOrderBox').addEventListener('click', () => $('sOrderId').focus());
-    $('sOrderId').addEventListener('input', () => {
-      const clean = normDigits($('sOrderId').value).replace(/[^0-9A-Za-z-]/g, '');
-      if ($('sOrderId').value !== clean) $('sOrderId').value = clean;
-      $('errSurveyOrder').textContent = '';
-      $('fldSurveyOrder').classList.remove('invalid');
-    });
+
 
     function renderSurveyQuestions(preserveValues = true) {
       const wrap = $('surveyQuestionsList');
@@ -3670,33 +3631,19 @@
       });
     });
 
-    function resetSurveyFlow(keepOrderId = true) {
-      const savedOrd = $('sOrderId').value;
-      $('errSurveyOrder').textContent = '';
+    function resetSurveyFlow() {
       $('errSurveyAnswers').textContent = '';
       $('errSurveyRating').textContent = '';
-      $('fldSurveyOrder').classList.remove('invalid');
       surveyForm.hidden = false;
       surveyRatingStep.hidden = true;
       surveyThankStep.hidden = true;
       $('submitSurveyFinalBtn').disabled = false;
       $('submitSurveyFinalBtn').textContent = t('submitSurveyBtn');
-      if (keepOrderId && savedOrd) $('sOrderId').value = normDigits(savedOrd).replace(/^#/, '');
     }
 
     surveyForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      $('errSurveyOrder').textContent = '';
       $('errSurveyAnswers').textContent = '';
-      $('fldSurveyOrder').classList.remove('invalid');
-
-      const ordRaw = normDigits($('sOrderId').value).replace(/^#/, '').trim();
-      if (!ordRaw) {
-        $('errSurveyOrder').textContent = t('errSurveyOrder');
-        $('fldSurveyOrder').classList.add('invalid');
-        $('sOrderId').focus();
-        return;
-      }
 
       const qs = (CONFIG.surveyQuestions || []).slice(0, 5);
       for (let i = 0; i < qs.length; i++) {
@@ -3737,7 +3684,7 @@
       btn.disabled = true;
       btn.textContent = t('sendingSurvey');
 
-      const ordId = normDigits($('sOrderId').value).replace(/^#/, '').trim();
+      const ordId = hiddenSurveyOrderId || '-';
       const taNote = $('sQ5NoteInput') ? $('sQ5NoteInput').value.trim() : surveyQ5Note.trim();
       const answers = (CONFIG.surveyQuestions || []).slice(0, 5).map((qObj, idx) => {
         const cIdx = surveyChoices[idx];
@@ -3758,6 +3705,9 @@
       const surveyPayload = {
         type: 'survey',
         orderId: ordId,
+        customerName: hiddenCustomerName || '',
+        customerPhone: hiddenCustomerPhone || '',
+        customerWhatsapp: hiddenCustomerWa || '',
         rating: surveySelectedStars,
         starsVisual: '★'.repeat(surveySelectedStars) + '☆'.repeat(5 - surveySelectedStars),
         answers,
@@ -3779,7 +3729,6 @@
         }
       }
 
-      $('surveyDoneRef').textContent = '#' + ordId;
       $('surveyDoneStars').textContent = '★'.repeat(surveySelectedStars) + ` (${surveySelectedStars}/5)`;
       surveyForm.hidden = true;
       surveyRatingStep.hidden = true;
@@ -3793,7 +3742,6 @@
       renderSurveyQuestions(false);
       refreshStarCaption();
       resetSurveyFlow(false);
-      syncSurveyAccess();
       goHome();
     });
 
