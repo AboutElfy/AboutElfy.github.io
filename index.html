@@ -309,7 +309,8 @@
     .pm-close-btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
     .pm-close-btn svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; }
     .pm-hero { display:flex; align-items:center; gap:16px; padding:2px 4px 14px; border-bottom:1px solid rgba(255,255,255,0.12); position:relative; }
-    .pm-bottle-stage { position:relative; width:62px; height:126px; flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; transition:transform .25s ease; }
+    .pm-bottle-stage { position:relative; z-index:6; overflow:visible; width:62px; height:126px; flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; transition:transform .25s ease; }
+    .pm-title-wrap { position:relative; z-index:2; min-width:0; }
     .pm-bottle-stage:hover { transform:translateY(-2px); }
     .pm-bottle-stage:active { transform:scale(0.96); }
     .pm-bottle-cv { width:62px; height:126px; display:block; filter:drop-shadow(0 12px 18px rgba(0,0,0,0.62)); }
@@ -390,7 +391,7 @@
     html[lang="en"] .pm-tier-lbl { font-size:9px; letter-spacing:1.2px; text-transform:uppercase; }
     .pm-tier-val { font-size:13.5px; font-weight:600; color:rgba(255,255,255,0.96); line-height:1.35; }
     html[lang="en"] .pm-tier-val { font-size:11.8px; letter-spacing:.3px; }
-    .pm-mist-cv { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+    .pm-mist-cv { position:absolute; left:-250px; right:auto; top:-28px; bottom:auto; width:562px; height:182px; max-width:none; pointer-events:none; z-index:6; }
 
     /* تحسينات صفحة الطلب (ثنائي إلفي + عينة مجانية + إهداء + كود خصم + نافذة قريباً) */
 
@@ -519,7 +520,7 @@
       background:radial-gradient(circle at 85% 8%, rgba(164,190,218,0.16) 0%, rgba(34,40,48,0.92) 44%, rgba(11,14,19,0.97) 100%);
       box-shadow:0 26px 64px rgba(0,0,0,0.72), 0 0 42px rgba(168,194,222,0.12), inset 0 1px 0 rgba(214,228,244,0.26);
     }
-    .order-mist-cv { position:absolute; inset:0 0 auto 0; width:100%; height:440px; pointer-events:none; z-index:6; }
+    .order-mist-cv { position:absolute; left:-250px; right:auto; top:-28px; bottom:auto; width:562px; height:182px; max-width:none; pointer-events:none; z-index:6; }
     .ticket-head { min-height:134px; display:flex; align-items:center; gap:16px; padding:12px 22px 14px; border-bottom:1px solid rgba(255,255,255,0.12); position:relative; }
     .ticket-head > img { width:36px; height:92px; object-fit:contain; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.5)); flex:none; }
     .hero-mist-btn { margin-top:9px; }
@@ -572,6 +573,8 @@
         align-items: stretch;
       }
       .order-showcase-col {
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         border-inline-end: 1px solid rgba(255,255,255,0.11);
@@ -1035,7 +1038,6 @@
   <div class="perfume-modal" id="perfumeModal" role="dialog" aria-modal="true" aria-labelledby="pmName" aria-hidden="true">
     <div class="modal-backdrop" data-pm-close></div>
     <div class="perfume-sheet" id="perfumeSheet" data-mood="najma">
-      <canvas class="pm-mist-cv" id="pmMistCv" width="400" height="440" aria-hidden="true"></canvas>
       <div class="pm-top">
         <button class="pm-close-btn" type="button" id="pmCloseBtn" aria-label="إغلاق" data-pm-close>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1044,6 +1046,7 @@
       <div class="pm-hero">
         <div class="pm-bottle-stage" id="pmBottleStage" role="button" tabindex="0" aria-label="جرّب رشة العطر">
           <canvas class="pm-bottle-cv" id="pmBottleCv" width="240" height="488"></canvas>
+          <canvas class="pm-mist-cv" id="pmMistCv" width="1124" height="364" aria-hidden="true"></canvas>
         </div>
         <div class="pm-title-wrap">
           <div class="pm-name" id="pmName"></div>
@@ -1093,13 +1096,12 @@
       </div>
 
       <div class="ticket" id="orderTicket">
-        <canvas class="order-mist-cv" id="orderMistCv" width="420" height="440" aria-hidden="true"></canvas>
-
         <form class="ticket-body" id="orderForm" novalidate>
           <div class="order-showcase-col">
             <div class="ticket-head" id="orderTicketHead">
               <div class="pm-bottle-stage" id="orderBottleStage" role="button" tabindex="0" aria-label="جرّب رشة العطر">
                 <canvas class="pm-bottle-cv" id="orderBottleCv" width="240" height="488"></canvas>
+                <canvas class="pm-mist-cv order-mist-cv" id="orderMistCv" width="1124" height="364" aria-hidden="true"></canvas>
               </div>
               <div class="pm-title-wrap">
                 <div class="t-name empty" id="ticketName"></div>
@@ -3658,10 +3660,14 @@
       draw3DBottleIntoStage(cfg.bottleCvId, stateObj, key);
       if (!cv || !sheet || RM) return;
 
-      const sRect = sheet.getBoundingClientRect();
-      if (sRect.width > 40) {
-        cv.width = Math.round(sRect.width);
-        cv.height = Math.round(Math.min(460, Math.max(260, sRect.height)));
+      // إحداثيات ثابتة مرتبطة مباشرة بمسرح القنينة (62x126) بدقة ريتينا 2x
+      // فلا تتأثر أبداً بعرض الجوال أو عمودي اللابتوب أو تكبير الشاشات الكبيرة (zoom: --big-sc)
+      const LOG_W = 562, LOG_H = 182;
+      const STAGE_OX = 250, STAGE_OY = 28, STAGE_W = 62, STAGE_H = 126;
+      const BUF_SCALE = 2;
+      if (cv.width !== LOG_W * BUF_SCALE || cv.height !== LOG_H * BUF_SCALE) {
+        cv.width = LOG_W * BUF_SCALE;
+        cv.height = LOG_H * BUF_SCALE;
       }
       const ctx = cv.getContext('2d');
       if (!ctx) return;
@@ -3670,43 +3676,98 @@
       const warm = key !== 'hout';
       const isRtl = lang === 'ar';
       const sprayDir = isRtl ? -1 : 1;
+      const hostCol = sheet.querySelector('.order-showcase-col') || sheet;
+      const hostW = (hostCol && hostCol.clientWidth) ? hostCol.clientWidth : 392;
+      const reachSc = clamp((hostW - 88) / 304, 0.78, 1.04);
+
       const tStart = performance.now();
+      let prevNow = tStart;
       let sprayedOnce = false;
       const drops = [];
 
+      // إسقاط مطابق 100% لمصفوفة كاميرا WebGL في bGL.drawModal مع تتبع ضغطة رأس البخاخ لحظياً
       function getNozzleOrigin() {
-        const sr = sheet.getBoundingClientRect();
-        const stageEl = $(cfg.bottleCvId) || $(cfg.stageId);
-        const br = stageEl ? stageEl.getBoundingClientRect() : null;
-        if (br && sr.width > 0 && br.width > 0) {
-          return {
-            x: (br.left - sr.left) + br.width * (isRtl ? 0.42 : 0.58),
-            y: (br.top - sr.top) + br.height * 0.352
-          };
-        }
-        return { x: isRtl ? cv.width * 0.84 : cv.width * 0.16, y: 74 };
+        const plugPress = 0.068 * (stateObj.press || 0);
+        const u = isRtl ? 0.4338 : 0.5728;
+        const v = 0.3500 + 0.280 * plugPress;
+        return {
+          x: STAGE_OX + u * STAGE_W,
+          y: STAGE_OY + v * STAGE_H
+        };
       }
 
       function spawnPressurizedPlume() {
         const orig = getNozzleOrigin();
-        const baseAngle = isRtl ? Math.PI * 0.94 : Math.PI * 0.06;
-        const count = 64;
-        for (let i = 0; i < count; i++) {
-          const fine = i < 42;
-          const spread = (Math.random() - 0.5) * (fine ? 0.62 : 0.95);
+        const baseAngle = isRtl ? (Math.PI + 0.075) : -0.075;
+
+        // كل الجزيئات تبدأ بحجم دقيق جداً عند نقطة الفوهة (r0 <= 1.2px) وتتسع مخروطياً كلما ابتعدت للأمام
+        // مما يمنع تماماً أي رجوع للبخار خلف رأس البخاخ الفضي أو الغطاء
+        for (let i = 0; i < 38; i++) {
+          const spread = (Math.random() - 0.5) * 0.38;
           const ang = baseAngle + spread;
-          const spd = fine ? (3.2 + Math.random() * 6.4) : (1.5 + Math.random() * 3.4);
+          const spd = (4.0 + Math.random() * 7.2) * reachSc;
+          const off = 0.8 + Math.random() * 2.2;
           drops.push({
-            x: orig.x + sprayDir * (2 + Math.random() * 4),
-            y: orig.y + (Math.random() - 0.5) * 3,
+            ox: orig.x,
+            x: orig.x + Math.cos(ang) * off,
+            y: orig.y + Math.sin(ang) * off,
             vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 0.15,
-            r: fine ? (1.4 + Math.random() * 4.2) : (5.0 + Math.random() * 10.5),
-            grow: fine ? 0.16 : 0.34,
-            a: fine ? (0.42 + Math.random() * 0.34) : (0.18 + Math.random() * 0.18),
-            decay: fine ? 0.935 : 0.952
+            vy: Math.sin(ang) * spd,
+            drag: 0.912,
+            buoy: -0.008,
+            r0: 0.55 + Math.random() * 0.85,
+            coneK: 0.018 + Math.random() * 0.022,
+            maxR: 3.4,
+            a: 0.56 + Math.random() * 0.34,
+            decay: 0.914,
+            crisp: true
           });
         }
+
+        for (let i = 0; i < 32; i++) {
+          const spread = (Math.random() - 0.5) * 0.48;
+          const ang = baseAngle + spread;
+          const spd = (2.5 + Math.random() * 4.8) * reachSc;
+          const off = 1.4 + Math.random() * 3.0;
+          drops.push({
+            ox: orig.x,
+            x: orig.x + Math.cos(ang) * off,
+            y: orig.y + Math.sin(ang) * off,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            drag: 0.938,
+            buoy: -0.014,
+            r0: 0.9 + Math.random() * 0.8,
+            coneK: 0.14 + Math.random() * 0.09,
+            maxR: 13.5 * reachSc,
+            a: 0.24 + Math.random() * 0.18,
+            decay: 0.944,
+            crisp: false
+          });
+        }
+
+        for (let i = 0; i < 16; i++) {
+          const spread = (Math.random() - 0.5) * 0.54;
+          const ang = baseAngle + spread;
+          const spd = (1.6 + Math.random() * 2.9) * reachSc;
+          const off = 2.5 + Math.random() * 4.0;
+          drops.push({
+            ox: orig.x,
+            x: orig.x + Math.cos(ang) * off,
+            y: orig.y + Math.sin(ang) * off,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            drag: 0.952,
+            buoy: -0.020,
+            r0: 1.1 + Math.random() * 0.9,
+            coneK: 0.22 + Math.random() * 0.08,
+            maxR: 21.0 * reachSc,
+            a: 0.13 + Math.random() * 0.10,
+            decay: 0.958,
+            crisp: false
+          });
+        }
+
         const tiers = document.querySelectorAll(cfg.tiersSelector);
         tiers.forEach((el, idx) => {
           setTimeout(() => {
@@ -3714,6 +3775,57 @@
             setTimeout(() => el.classList.remove('mist-glow'), 520);
           }, 90 + idx * 85);
         });
+      }
+
+      function drawFeatheredJet(orig, pulse) {
+        const jetAngle = isRtl ? (Math.PI + 0.072) : -0.072;
+        const jetLen = (72 + 20 * pulse) * reachSc;
+        const jetHalfH = (13 + 6 * pulse) * reachSc;
+        const col = warm ? '244,215,176' : '202,224,248';
+
+        ctx.save();
+        ctx.translate(orig.x, orig.y);
+        ctx.rotate(jetAngle);
+
+        // قص مخروطي ناعم من نقطة الفوهة (x >= 0) للأمام فقط فلا يتداخل أي ضباب خلف رأس البخاخ
+        ctx.beginPath();
+        ctx.moveTo(0, -1.1);
+        ctx.lineTo(jetLen * 1.18, -jetHalfH * 1.55);
+        ctx.lineTo(jetLen * 1.18, jetHalfH * 1.55);
+        ctx.lineTo(0, 1.1);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.save();
+        ctx.translate(jetLen * 0.50, 0);
+        ctx.scale(jetLen * 0.52, jetHalfH);
+        const fanG = ctx.createRadialGradient(-0.88, 0, 0.01, 0, 0, 1.0);
+        fanG.addColorStop(0, `rgba(255,255,255,${(pulse * 0.56).toFixed(3)})`);
+        fanG.addColorStop(0.36, `rgba(${col},${(pulse * 0.30).toFixed(3)})`);
+        fanG.addColorStop(0.74, `rgba(${col},${(pulse * 0.10).toFixed(3)})`);
+        fanG.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = fanG;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.0, 0, 6.2832);
+        ctx.fill();
+        ctx.restore();
+
+        const coreLen = 24 * reachSc;
+        const coreH = 3.2;
+        ctx.save();
+        ctx.translate(coreLen * 0.48, 0);
+        ctx.scale(coreLen * 0.52, coreH);
+        const coreG = ctx.createRadialGradient(-0.88, 0, 0.01, 0, 0, 1.0);
+        coreG.addColorStop(0, `rgba(255,255,255,${(pulse * 0.90).toFixed(3)})`);
+        coreG.addColorStop(0.48, `rgba(${col},${(pulse * 0.44).toFixed(3)})`);
+        coreG.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = coreG;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.0, 0, 6.2832);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
       }
 
       const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
@@ -3724,20 +3836,22 @@
 
       const stepFrame = (now) => {
         const el = now - tStart;
+        const dt = clamp((now - prevNow) / 16.6667, 0.2, 2.4);
+        prevNow = now;
         const sec = now * 0.001;
 
-        if (el < 310) {
-          stateObj.lift = easeOutCubic(el / 310);
+        if (el < 300) {
+          stateObj.lift = easeOutCubic(el / 300);
           stateObj.press = 0;
           stateObj.agit = 0.25 * stateObj.lift;
           stateObj.sx = Math.sin(el * 0.025) * 0.06;
         } else if (el < 470) {
           stateObj.lift = 1;
-          const pNorm = (el - 310) / 160;
+          const pNorm = (el - 300) / 170;
           stateObj.press = Math.sin(pNorm * Math.PI);
           stateObj.agit = 0.85;
           stateObj.sx = Math.sin(el * 0.04) * 0.14;
-          if (!sprayedOnce && pNorm >= 0.28) {
+          if (!sprayedOnce && pNorm >= 0.24) {
             sprayedOnce = true;
             if (!autoSoft) pulseHaptic(18);
             spawnPressurizedPlume();
@@ -3762,43 +3876,41 @@
 
         draw3DBottleIntoStage(cfg.bottleCvId, stateObj, key, sec);
 
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        const col = warm ? '242,212,172' : '198,220,244';
+        ctx.setTransform(BUF_SCALE, 0, 0, BUF_SCALE, 0, 0);
+        ctx.clearRect(0, 0, LOG_W, LOG_H);
+        const col = warm ? '244,215,176' : '202,224,248';
 
-        if (el >= 345 && el <= 465) {
+        if (el >= 332 && el <= 468) {
           const orig = getNozzleOrigin();
-          const coneAlpha = Math.sin(((el - 345) / 120) * Math.PI) * 0.44;
-          const coneLen = 78;
-          const endX = orig.x + sprayDir * coneLen;
-          const cg = ctx.createLinearGradient(orig.x, orig.y, endX, orig.y + 8);
-          cg.addColorStop(0, `rgba(255,255,255,${(coneAlpha * 1.15).toFixed(3)})`);
-          cg.addColorStop(0.45, `rgba(${col},${(coneAlpha * 0.65).toFixed(3)})`);
-          cg.addColorStop(1, `rgba(${col},0)`);
-          ctx.fillStyle = cg;
-          ctx.beginPath();
-          ctx.moveTo(orig.x, orig.y);
-          ctx.lineTo(endX, orig.y - 22);
-          ctx.lineTo(endX, orig.y + 28);
-          ctx.closePath();
-          ctx.fill();
+          const pulse = Math.sin(((el - 332) / 136) * Math.PI);
+          drawFeatheredJet(orig, pulse);
         }
 
         let alive = 0;
         for (const d of drops) {
-          d.x += d.vx;
-          d.y += d.vy;
-          d.vx *= 0.948;
-          d.vy = d.vy * 0.95 + 0.018;
-          d.r += d.grow;
-          d.a *= d.decay;
-          if (d.a > 0.012) {
+          const dragPow = Math.pow(d.drag, dt);
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          d.vx *= dragPow;
+          d.vy = d.vy * dragPow + d.buoy * dt;
+          const fwdDist = Math.max(0, (d.x - d.ox) * sprayDir);
+          const curR = Math.min(d.maxR, d.r0 + fwdDist * d.coneK, Math.max(0.55, fwdDist * 0.68));
+          d.a *= Math.pow(d.decay, dt);
+          if (d.a > 0.010 && fwdDist > 0.4) {
             alive++;
-            const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
-            g.addColorStop(0, `rgba(${col},${d.a.toFixed(3)})`);
-            g.addColorStop(1, `rgba(${col},0)`);
+            const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, curR);
+            if (d.crisp) {
+              g.addColorStop(0, `rgba(255,255,255,${Math.min(0.95, d.a * 1.15).toFixed(3)})`);
+              g.addColorStop(0.42, `rgba(${col},${(d.a * 0.62).toFixed(3)})`);
+              g.addColorStop(1, `rgba(${col},0)`);
+            } else {
+              g.addColorStop(0, `rgba(${col},${d.a.toFixed(3)})`);
+              g.addColorStop(0.55, `rgba(${col},${(d.a * 0.45).toFixed(3)})`);
+              g.addColorStop(1, `rgba(${col},0)`);
+            }
             ctx.fillStyle = g;
             ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r, 0, 6.283);
+            ctx.arc(d.x, d.y, curR, 0, 6.2832);
             ctx.fill();
           }
         }
@@ -3811,7 +3923,8 @@
           stateObj.agit = 0;
           stateObj.sx = 0;
           draw3DBottleIntoStage(cfg.bottleCvId, stateObj, key, sec);
-          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.setTransform(BUF_SCALE, 0, 0, BUF_SCALE, 0, 0);
+          ctx.clearRect(0, 0, LOG_W, LOG_H);
           cfg.setAnimId(0);
         }
       };
