@@ -137,7 +137,7 @@
     .stage { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; }
 
     #bgCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; display:block; }
-    #dust { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; opacity:0; filter:blur(8px); }
+    #dust { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; opacity:0; filter:blur(4.5px); }
 
     /* شعار الماركة قابل للتركيز بلوحة المفاتيح */
     .brand-logo { position:absolute; z-index:45; display:flex; align-items:center; justify-content:center; transform-origin:center center; will-change:transform; cursor:pointer; background:none; border:none; padding:14px; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
@@ -286,7 +286,7 @@
     body.locked, body.pop-open { overflow:hidden; }
     .perfume-modal { position:fixed; inset:0; z-index:680; display:flex; align-items:center; justify-content:center; padding:18px; opacity:0; visibility:hidden; transition:opacity .38s ease, visibility .38s; }
     .perfume-modal.open { opacity:1; visibility:visible; }
-    .modal-backdrop { position:absolute; inset:0; background:rgba(4,5,7,0.76); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+    .modal-backdrop { position:absolute; inset:0; background:rgba(4,6,10,0.56); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
     .perfume-sheet { position:relative; width:100%; max-width:404px; border-radius:24px; border:1px solid rgba(255,255,255,0.19);
       background:linear-gradient(162deg, rgba(38,42,48,0.90) 0%, rgba(12,14,18,0.96) 100%);
       backdrop-filter:blur(26px) saturate(115%); -webkit-backdrop-filter:blur(26px) saturate(115%);
@@ -2163,28 +2163,30 @@
             if (uFade <= 0.0005) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
             vec2 uv = gl_FragCoord.xy / uRes;
             float asp = uRes.x / max(uRes.y, 1.0);
-            vec2 dp = (uv - vec2(0.5, 0.52)) * vec2(asp, 1.0);
-            float r = length(dp) / max(0.72, max(asp, 1.0) * 0.72);
+            float effAsp = clamp(asp, 0.62, 1.18);
+            vec2 dp = (uv - vec2(0.5, 0.51)) * vec2(effAsp, 1.0);
+            float r = length(dp) / 0.82;
             float warmAmt = clamp(uMood, 0.0, 1.0);
             float coolAmt = clamp(-uMood, 0.0, 1.0);
-            vec3 c0 = vec3(0.205, 0.228, 0.258) + warmAmt * vec3(0.065, 0.024, -0.022) + coolAmt * vec3(-0.015, 0.018, 0.048);
-            vec3 c1 = vec3(0.105, 0.120, 0.140) + warmAmt * vec3(0.032, 0.010, -0.012) + coolAmt * vec3(-0.008, 0.010, 0.026);
-            vec3 c2 = vec3(0.042, 0.049, 0.059);
-            vec3 c3 = vec3(0.012, 0.015, 0.020);
-            float g1 = exp(-r * r * 3.0);
-            float g2 = exp(-r * r * 1.12);
-            vec3 col = mix(c3, c2, smoothstep(1.18, 0.32, r));
-            col = mix(col, c1, g2 * 0.86);
-            col = mix(col, c0, g1 * 0.76);
-            vec2 gp = (uv - (vec2(0.5, 0.5) + uTilt)) * vec2(asp, 1.0);
-            float glow = exp(-dot(gp, gp) * 5.0);
-            vec3 glowTint = vec3(0.72, 0.76, 0.82) + warmAmt * vec3(0.18, 0.05, -0.10) + coolAmt * vec3(-0.06, 0.04, 0.14);
-            col += glowTint * (0.135 * glow);
-            vec2 m1c = vec2(0.18 + sin(uTime * 0.14) * 0.08, 0.14 + cos(uTime * 0.11) * 0.04);
-            vec2 m2c = vec2(0.84 - sin(uTime * 0.11) * 0.07, 0.78 - cos(uTime * 0.13) * 0.04);
-            vec2 dm1 = (uv - m1c) * vec2(asp * 0.75, 1.15);
-            vec2 dm2 = (uv - m2c) * vec2(asp * 0.85, 1.25);
-            col += vec3(0.64, 0.68, 0.74) * (0.068 * exp(-dot(dm1, dm1) * 3.4) + 0.058 * exp(-dot(dm2, dm2) * 3.8));
+            vec3 c0 = vec3(0.252, 0.280, 0.318) + warmAmt * vec3(0.095, 0.038, -0.034) + coolAmt * vec3(-0.022, 0.028, 0.072);
+            vec3 c1 = vec3(0.132, 0.150, 0.176) + warmAmt * vec3(0.048, 0.018, -0.018) + coolAmt * vec3(-0.012, 0.016, 0.042);
+            vec3 c2 = vec3(0.050, 0.058, 0.072);
+            vec3 c3 = vec3(0.013, 0.016, 0.022);
+            float g1 = exp(-r * r * 2.45);
+            float g2 = exp(-r * r * 0.96);
+            vec3 col = mix(c3, c2, smoothstep(1.24, 0.28, r));
+            col = mix(col, c1, g2 * 0.90);
+            col = mix(col, c0, g1 * 0.84);
+            vec2 gp = (uv - (vec2(0.5, 0.50) + uTilt)) * vec2(effAsp, 1.0);
+            float glow = exp(-dot(gp, gp) * 3.85);
+            vec3 glowTint = vec3(0.76, 0.81, 0.88) + warmAmt * vec3(0.22, 0.07, -0.12) + coolAmt * vec3(-0.07, 0.06, 0.18);
+            col += glowTint * (0.185 * glow);
+            vec2 m1c = vec2(0.20 + sin(uTime * 0.16) * 0.09, 0.20 + cos(uTime * 0.12) * 0.06);
+            vec2 m2c = vec2(0.80 - sin(uTime * 0.13) * 0.08, 0.76 - cos(uTime * 0.15) * 0.06);
+            vec2 dm1 = (uv - m1c) * vec2(effAsp * 0.78, 1.08);
+            vec2 dm2 = (uv - m2c) * vec2(effAsp * 0.82, 1.12);
+            vec3 washTint = vec3(0.68, 0.73, 0.80) + warmAmt * vec3(0.16, 0.05, -0.08) + coolAmt * vec3(-0.05, 0.05, 0.12);
+            col += washTint * (0.105 * exp(-dot(dm1, dm1) * 3.1) + 0.092 * exp(-dot(dm2, dm2) * 3.3));
             col *= uFade;
             col += dither(gl_FragCoord.xy) * smoothstep(0.0, 0.04, uFade);
             gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -3331,8 +3333,9 @@
       const sway = RM ? 0 : Math.sin(time * 0.55) * 2.4;
       const swayX = RM ? 0 : Math.cos(time * 0.4) * 1.3;
 
-      if (bgGL) bgGL.draw(t12, time, (tiltY * 7) / Math.max(window.innerWidth, 1), (tiltX * 5) / Math.max(window.innerHeight, 1), studioMoodCur);
-      dust.style.opacity = (t12 * 0.92).toFixed(3);
+      const bgWake = lerp(0.28, 1.0, t12);
+      if (bgGL) bgGL.draw(bgWake, time, (tiltY * 7) / Math.max(window.innerWidth, 1), (tiltX * 5) / Math.max(window.innerHeight, 1), studioMoodCur);
+      dust.style.opacity = lerp(0.38, 1.0, t12).toFixed(3);
       brandLogo.style.transform = `translateY(${lerp(0, -37, t12).toFixed(2)}vh) scale(${lerp(1, 0.38, t12).toFixed(3)})`;
 
       const totalRY = ry + tiltY + sway, totalRX = rx + tiltX + swayX;
@@ -3416,40 +3419,85 @@
       finalUi.classList.toggle('active', actionsT > 0.55);
     }
 
-    /* ---------- بوكيه بلور ناعم بالخلفية ---------- */
+    /* ---------- بوكيه بلور ضوئي متناسق بالخلفية (يتكيف مع الجوال واللابتوب والشاشات الكبيرة 2K/4K بدون تقليص) ---------- */
     const dctx = dust.getContext('2d');
     let particles = [], DW = 0, DH = 0;
     function initDust() {
-      DW = dust.width = window.innerWidth; DH = dust.height = window.innerHeight;
-      const n = isTouch ? 10 : 15;
-      const maxR = isTouch ? 64 : 104, minR = isTouch ? 22 : 32;
-      particles = Array.from({ length: n }, () => ({
-        x: Math.random() * DW, y: Math.random() * DH,
-        r: minR + Math.random() * (maxR - minR),
-        vx: (Math.random() - 0.5) * 0.16, vy: -Math.random() * 0.18 - 0.04,
-        a: 0.03 + Math.random() * 0.052,
-        ph: Math.random() * 6.28,
-        warm: Math.random() > 0.65
-      }));
+      DW = dust.width = Math.max(1, window.innerWidth);
+      DH = dust.height = Math.max(1, window.innerHeight);
+      const viewSc = clamp(Math.min(DW, DH) / 860, 0.76, 2.15);
+      const isBigScreen = DW >= 1680 && DH >= 960;
+      const bokehCount = isBigScreen ? 20 : (isTouch && DW < 700 ? 12 : 16);
+      const moteCount  = isBigScreen ? 10 : (isTouch && DW < 700 ? 5  : 7);
+      particles = [];
+      for (let i = 0; i < bokehCount; i++) {
+        const minR = 30 * viewSc, maxR = 112 * viewSc;
+        particles.push({
+          x: Math.random() * DW,
+          y: Math.random() * DH,
+          r: minR + Math.random() * (maxR - minR),
+          vx: (Math.random() - 0.5) * 0.20 * viewSc,
+          vy: (-0.07 - Math.random() * 0.20) * viewSc,
+          a: 0.068 + Math.random() * 0.078,
+          ph: Math.random() * 6.2832,
+          warm: Math.random() > 0.52,
+          mote: false
+        });
+      }
+      for (let i = 0; i < moteCount; i++) {
+        const minR = 10 * viewSc, maxR = 24 * viewSc;
+        particles.push({
+          x: Math.random() * DW,
+          y: Math.random() * DH,
+          r: minR + Math.random() * (maxR - minR),
+          vx: (Math.random() - 0.5) * 0.26 * viewSc,
+          vy: (-0.10 - Math.random() * 0.24) * viewSc,
+          a: 0.125 + Math.random() * 0.095,
+          ph: Math.random() * 6.2832,
+          warm: Math.random() > 0.45,
+          mote: true
+        });
+      }
     }
     function drawDust(time) {
       if (RM) return;
       dctx.clearRect(0, 0, DW, DH);
+      const mood = typeof studioMoodCur === 'number' ? studioMoodCur : 0;
+      const warmM = clamp(mood, 0, 1);
+      const coolM = clamp(-mood, 0, 1);
       for (const q of particles) {
-        q.x += q.vx + Math.sin(time * 0.25 + q.ph) * 0.06;
+        q.x += q.vx + Math.sin(time * 0.28 + q.ph) * 0.08;
         q.y += q.vy;
-        const pad = q.r + 20;
+        const pad = q.r + 24;
         if (q.y < -pad) { q.y = DH + pad; q.x = Math.random() * DW; }
         if (q.x < -pad) q.x = DW + pad;
         if (q.x > DW + pad) q.x = -pad;
-        const tw = 0.72 + 0.28 * Math.sin(time * 0.55 + q.ph);
+        const tw = 0.74 + 0.26 * Math.sin(time * 0.62 + q.ph);
         const a = q.a * tw;
-        const rgb = q.warm ? '216,222,230' : '188,198,212';
+        let cr = q.warm ? 224 : 196;
+        let cg = q.warm ? 228 : 208;
+        let cb = q.warm ? 236 : 224;
+        if (warmM > 0.01) {
+          cr = Math.round(lerp(cr, 246, warmM * 0.75));
+          cg = Math.round(lerp(cg, 214, warmM * 0.75));
+          cb = Math.round(lerp(cb, 170, warmM * 0.75));
+        } else if (coolM > 0.01) {
+          cr = Math.round(lerp(cr, 188, coolM * 0.75));
+          cg = Math.round(lerp(cg, 216, coolM * 0.75));
+          cb = Math.round(lerp(cb, 248, coolM * 0.75));
+        }
+        const rgb = `${cr},${cg},${cb}`;
         const g = dctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r);
-        g.addColorStop(0, `rgba(${rgb},${(a * 0.95).toFixed(4)})`);
-        g.addColorStop(0.55, `rgba(${rgb},${(a * 0.72).toFixed(4)})`);
-        g.addColorStop(0.82, `rgba(${rgb},${(a * 0.28).toFixed(4)})`);
-        g.addColorStop(1, `rgba(${rgb},0)`);
+        if (q.mote) {
+          g.addColorStop(0, `rgba(255,255,255,${Math.min(0.45, a * 1.15).toFixed(4)})`);
+          g.addColorStop(0.45, `rgba(${rgb},${(a * 0.72).toFixed(4)})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+        } else {
+          g.addColorStop(0, `rgba(${rgb},${(a * 0.96).toFixed(4)})`);
+          g.addColorStop(0.52, `rgba(${rgb},${(a * 0.72).toFixed(4)})`);
+          g.addColorStop(0.82, `rgba(${rgb},${(a * 0.28).toFixed(4)})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+        }
         dctx.fillStyle = g;
         dctx.beginPath(); dctx.arc(q.x, q.y, q.r, 0, 6.2832); dctx.fill();
       }
@@ -3596,15 +3644,17 @@
     }
 
     function monitorAdaptiveQuality(dt) {
-      if (lowPowerApplied || dt <= 0) return;
+      // لا نقلّص أبداً عدد دوائر الإضاءة العائمة أو دقة الشاشات الكبيرة/اللابتوب؛
+      // يقتصر الضبط الخفيف لدقة DPR على الجوالات القديمة جداً بعد اكتمال التحميل بالكامل فقط
+      if (lowPowerApplied || dt <= 0 || window.innerWidth >= 880) return;
+      if (!document.body.classList.contains('ready')) return;
       fpsSampleSum += dt;
       fpsSampleCount++;
-      if (fpsSampleCount === 48) {
-        const avgFps = 48 / fpsSampleSum;
-        if (avgFps < 40) {
+      if (fpsSampleCount === 90) {
+        const avgFps = 90 / fpsSampleSum;
+        if (avgFps < 28) {
           lowPowerApplied = true;
-          if (bgGL && bgGL.resize) bgGL.resize(1.2);
-          if (particles.length > 6) particles.length = 6;
+          if (bgGL && bgGL.resize) bgGL.resize(1.35);
         }
       }
     }
